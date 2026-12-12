@@ -3,8 +3,7 @@
 An LLM agent (tool use) that plans, calls safe analysis tools on any CSV, and explains results with a full, inspectable trace.
 Combines **LLM agents, AutoML, explainability, anomaly detection and AI safety guardrails** in one deployed app.
 
-**🚀 Live demo:** https://muskan-ai-data-agent.streamlit.app
-
+🚀 Live demo: https://ai-data-agent-tyujwna3669nbla6zpjnyx.streamlit.app
 ## What it does
 Polished dark UI with gradient hero, KPI cards, interactive Altair charts, one-click suggested questions and a visible agent trace.
 
