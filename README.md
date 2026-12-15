@@ -1,40 +1,34 @@
-# 🤖 AI Data Analyst Agent
+# AI Data Analyst Agent
 
-An LLM agent (tool use) that plans, calls safe analysis tools on any CSV, and explains results with a full, inspectable trace.
-Combines **LLM agents, AutoML, explainability, anomaly detection and AI safety guardrails** in one deployed app.
+Upload a CSV, get instant profiling and AutoML insights, then **chat with an LLM agent** that plans, runs safe analysis tools and shows every step it took. Full-stack app: FastAPI + SQLite backend, single-page frontend, Docker, tests and CI.
 
-🚀 Live demo: https://ai-data-agent-tyujwna3669nbla6zpjnyx.streamlit.app
-## What it does
-Polished dark UI with gradient hero, KPI cards, interactive Altair charts, one-click suggested questions and a visible agent trace.
+## Features
+- **Accounts**: sign up / sign in, or one-click guest demo. PBKDF2 password hashing, signed session tokens, per-user data isolation
+- **Dataset library**: drag-and-drop CSV upload (10 MB cap), sample dataset included, delete
+- **Profiling**: missing values, duplicates, per-column distributions, correlation heatmap
+- **AutoML insights**: classification or regression auto-detected, baseline vs models (cross-validated), permutation feature importance, Isolation Forest outliers, downloadable report
+- **Agent chat**: Claude tool use with `describe_data`, `aggregate`, `correlations`, `detect_outliers`, `plot`, `train_model`. Charts are returned inline, full tool trace is visible, conversations are saved
 
-- **Agent chat:** ask in plain English ("Which features best predict cultivar? Plot alcohol by cultivar"). The agent chooses tools,
-  reads results, self-corrects on errors and answers with real numbers. Bring-your-own Anthropic key (never stored).
-- **Auto-analysis (no key needed):** profiling, top correlations, Isolation Forest outliers, and an AutoML comparison
-  (baseline vs linear vs random forest, cross-validated) with permutation feature importance.
-- **Tools:** `describe_data`, `aggregate`, `correlations`, `detect_outliers`, `plot`, `train_model`
+## Safety
+No `eval`/`exec` (typed args, validated columns, whitelisted operators) · step limit and row cap · tool errors fed back for self-correction · dataset text treated as untrusted (prompt-injection defence) · API key stays in the browser · per-user rate limit
 
-## Guardrails (AI engineering)
-- No `eval`/`exec`: typed tool arguments, validated column names, whitelisted filter operators
-- Step limit, row cap, output truncation; tool errors are fed back so the model can recover
-- Dataset content treated as untrusted (prompt-injection defence)
-- Agent loop tested with a scripted fake LLM: deterministic, no network, no API key in CI
-
-## Sample results (bundled wine dataset, 5-fold CV macro-F1)
-Baseline 0.19 → Logistic Regression 0.98 (best), Random Forest 0.97. Top features: hue, proline, flavanoids.
-Regression path checked on the diabetes dataset (best CV R² ≈ 0.48 with Ridge).
-🚀 Live Demo:
-
-
-An AI-powered demand forecasting application for analyzing historical demand data and generating future forecasts.
-
-## Run
+## Run locally
 ```bash
-python -m venv .venv && .venv\Scripts\Activate.ps1   # Windows PowerShell
-pip install -r requirements-dev.txt
-pytest -q
-python -m streamlit run app.py
+pip install -r requirements.txt
+uvicorn app.main:app --reload      # http://localhost:8000
 ```
-Docker: `docker build -t ai-agent . && docker run -p 8501:8501 ai-agent`
+Chat needs an Anthropic API key: paste it in the app (top right), or set `ANTHROPIC_API_KEY` on the server.
 
-## Structure
-`app.py` UI · `agent.py` tool-use loop · `tools.py` safe tools + schemas + AutoML · `tests/` · CI · Dockerfile
+## Test
+```bash
+pip install -r requirements-dev.txt && pytest -q
+```
+Tests cover auth, isolation between users, upload validation, profiling, AutoML, and the agent loop with a scripted fake LLM (no network).
+
+## Deploy
+- **Render**: New → Blueprint → select this repo (`render.yaml` included).
+- **Hugging Face Spaces**: create a Docker Space and push this repo (listens on port 7860).
+- Free tiers have an ephemeral disk, so uploaded data resets on redeploy. Mount a persistent disk at `/data` for permanence.
+
+## Stack
+Python · FastAPI · SQLite · pandas · scikit-learn · Anthropic API · vanilla JS SPA + Chart.js · Docker · pytest · GitHub Actions

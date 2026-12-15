@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ai-data-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      # Optional: lets visitors chat without their own key (you pay for usage; per-user rate limit applies)
+      - key: ANTHROPIC_API_KEY
+        sync: false

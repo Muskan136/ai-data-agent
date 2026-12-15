@@ -1,10 +1,10 @@
 import os, sys
 from types import SimpleNamespace as NS
-sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+
 import pandas as pd
 from sklearn.datasets import load_wine
-from tools import Ctx, call_tool, train_model, auto_analysis
-from agent import run_agent
+from app.tools import Ctx, call_tool, train_model, auto_analysis
+from app.agent import run_agent
 
 DF = load_wine(as_frame=True).frame
 DF["cultivar"] = DF.pop("target").map({0: "A", 1: "B", 2: "C"})

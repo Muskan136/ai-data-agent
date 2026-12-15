@@ -1,6 +1,6 @@
 import json
 
-from tools import TOOL_SCHEMAS, call_tool
+from .tools import TOOL_SCHEMAS, call_tool
 
 SYSTEM = """You are a careful senior data analyst agent working on ONE uploaded dataset.
 - Use the tools to get facts; never invent numbers. Start with describe_data if you do not know the columns.
