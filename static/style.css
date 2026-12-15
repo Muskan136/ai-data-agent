@@ -16,7 +16,7 @@ pre{background:#0c1322;border:1px solid var(--line);border-radius:10px;padding:1
 .side .grow{flex:1}.side small{color:var(--muted);padding:0 8px}
 .main{min-width:0}.top{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:5}
 .top .title{font-weight:700;font-size:1.05rem}.top .sp{flex:1}
-.burger{display:none}.page{padding:26px 28px 60px;max-width:1280px;margin:0 auto}
+.page{padding:26px 28px 60px;max-width:1280px;margin:0 auto}
 .hero{border-radius:20px;padding:26px 28px;margin-bottom:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 38%,#0a0e17),color-mix(in srgb,var(--accent2) 22%,#0a0e17));border:1px solid var(--line)}
 .hero p{margin:.5rem 0 0;color:#cfd8ea;max-width:760px}
 .grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
@@ -64,3 +64,12 @@ mark{background:color-mix(in srgb,var(--accent2) 30%,transparent);color:inherit;
 .src{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0c1322;margin-top:8px}.src .meta{display:flex;gap:10px;align-items:center;margin-bottom:6px}.src .meta .bar{flex:1;max-width:120px}
 .fb button{background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);cursor:pointer;padding:3px 9px}.fb button.on{color:#fff;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 25%,transparent)}
 .rank{display:inline-block;min-width:34px;text-align:center}
+
+.btn{white-space:nowrap}.btn svg{width:16px;height:16px;flex:none}.btn.sm svg{width:14px;height:14px}
+.btn.burger{display:none}
+@media(max-width:860px){.btn.burger{display:inline-flex}}
+.page{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{transition:border-color .15s,transform .15s}.card:hover{border-color:#2d3b5a}
+.skel.sk4{height:96px}
+
+.stat .val{font-size:1.5rem;word-break:break-word}

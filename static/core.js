@@ -66,15 +66,18 @@ function tabs(items, start, onchange) {
 }
 let _charts = [];
 function chart(type, labels, datasets, opts = {}) {
-  const c = h("canvas", { height: opts.height || 220 });
+  const hgt = opts.height || (type === "doughnut" ? 190 : opts.horizontal ? Math.max(200, labels.length * 32 + 50) : 240);
+  const c = h("canvas"), wrap = h("div", { style: `position:relative;height:${hgt}px` }, c);
   setTimeout(() => {
-    if (!window.Chart) { c.replaceWith(h("div", { class: "muted sm" }, "Chart library unavailable offline.")); return; }
+    if (!window.Chart) { wrap.replaceChildren(h("div", { class: "muted sm" }, "Chart library unavailable offline.")); return; }
     Chart.defaults.color = "#8d9bb5"; Chart.defaults.borderColor = "#202b42"; Chart.defaults.font.family = "Inter,system-ui,sans-serif";
-    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(), a2 = getComputedStyle(document.documentElement).getPropertyValue("--accent2").trim();
-    const pal = [accent, a2, "#f472b6", "#fbbf24", "#34d399", "#60a5fa", "#fb923c", "#a78bfa"];
-    _charts.push(new Chart(c, { type, data: { labels, datasets: datasets.map((d, i) => ({ borderRadius: 6, backgroundColor: type === "doughnut" ? pal : (d.color || pal[i % pal.length]), borderColor: type === "line" ? (d.color || pal[i]) : "transparent", tension: .3, pointRadius: 0, ...d })) }, options: { indexAxis: opts.horizontal ? "y" : "x", responsive: true, plugins: { legend: { display: datasets.length > 1 || type === "doughnut", position: "bottom" } }, scales: type === "doughnut" ? {} : { x: { grid: { display: false } }, y: { beginAtZero: true, max: opts.max } } } }));
+    const cs = getComputedStyle(document.documentElement), accent = cs.getPropertyValue("--accent").trim(), a2 = cs.getPropertyValue("--accent2").trim();
+    const pal = [accent, a2, "#f472b6", "#fbbf24", "#c084fc", "#60a5fa", "#fb923c", "#a78bfa", "#94a3b8", "#f87171"];
+    _charts.push(new Chart(c, { type, data: { labels, datasets: datasets.map((d, i) => ({ borderRadius: 6, backgroundColor: type === "doughnut" ? pal : (d.color || pal[i % pal.length]), borderColor: type === "line" ? (d.color || pal[i]) : type === "doughnut" ? "#111827" : "transparent", tension: .3, pointRadius: 0, ...d })) },
+      options: { indexAxis: opts.horizontal ? "y" : "x", responsive: true, maintainAspectRatio: false, cutout: type === "doughnut" ? "62%" : undefined, plugins: { legend: { display: datasets.length > 1 || type === "doughnut", position: type === "doughnut" ? "right" : "bottom", labels: { boxWidth: 10, usePointStyle: true } } },
+        scales: type === "doughnut" ? {} : { x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 0 }, max: opts.horizontal ? opts.max : undefined }, y: { beginAtZero: true, max: opts.horizontal ? undefined : opts.max, ticks: { autoSkip: false } } } } }));
   });
-  return c;
+  return wrap;
 }
 
 /* ---------------- API + auth + shell ---------------- */
